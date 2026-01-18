@@ -1,0 +1,196 @@
+= Tutorial de Uso do HTCondor
+:toc:
+:toclevels: 2
+:icons: font
+:source-highlighter: rouge
+
+== 1. O que é o HTCondor?
+
+HTCondor é um sistema de gerenciamento de jobs para clusters de computação.  
+Ele permite submeter tarefas para execução em nós remotos, gerenciar filas e recuperar resultados automaticamente.
+
+É amplamente utilizado em ambientes acadêmicos e científicos.
+
+---
+
+== 2. Estrutura básica de um job
+
+Um job é descrito por um arquivo com extensão `.sub`.
+
+Exemplo: `job.sub`
+
+[source,text]
+----
+Executable = programa.sh
+Arguments  = entrada.txt
+Output     = saida.out
+Error      = erro.err
+Log        = log.log
+
+ShouldTransferFiles = YES
+WhenToTransferOutput = ON_EXIT
+
+TransferInputFiles = programa.sh, entrada.txt
+
+Queue
+----
+
+---
+
+== 3. Script de execução
+
+Criar o script que será executado no nó de computação.
+
+Arquivo: `programa.sh`
+
+[source,bash]
+----
+#!/bin/bash
+echo "Processando arquivo..."
+wc -l entrada.txt > resultado.txt
+----
+
+Dar permissão de execução:
+
+[source,bash]
+----
+chmod +x programa.sh
+----
+
+---
+
+== 4. Enviando arquivos para o servidor
+
+A partir da sua máquina local:
+
+[source,bash]
+----
+scp programa.sh entrada.txt job.sub cluster:/home/tiago/condor_jobs/
+----
+
+Conectar no servidor:
+
+[source,bash]
+----
+ssh cluster
+cd ~/condor_jobs
+----
+
+---
+
+== 5. Submetendo o job
+
+No servidor, dentro do diretório do job:
+
+[source,bash]
+----
+condor_submit job.sub
+----
+
+Saída típica:
+
+....
+Submitting job(s).
+1 job(s) submitted to cluster 1234.
+....
+
+---
+
+== 6. Acompanhando o job
+
+Ver jobs na fila:
+
+[source,bash]
+----
+condor_q
+----
+
+Ver detalhes:
+
+[source,bash]
+----
+condor_q -long
+----
+
+Ver histórico de jobs finalizados:
+
+[source,bash]
+----
+condor_history
+----
+
+---
+
+== 7. Recuperando os arquivos de saída
+
+Após o término do job, os arquivos aparecem no diretório de submissão:
+
+* `saida.out`
+* `erro.err`
+* `resultado.txt`
+
+Para baixar para sua máquina local:
+
+[source,bash]
+----
+scp cluster:/home/tiago/condor_jobs/resultado.txt .
+----
+
+Ou baixar todos os arquivos de saída:
+
+[source,bash]
+----
+scp cluster:/home/tiago/condor_jobs/*.out .
+----
+
+---
+
+== 8. Cancelando um job
+
+Cancelar um job específico:
+
+[source,bash]
+----
+condor_rm 1234
+----
+
+Cancelar todos os seus jobs:
+
+[source,bash]
+----
+condor_rm tiago
+----
+
+---
+
+== 9. Exemplo completo de workflow
+
+Na máquina local:
+
+[source,bash]
+----
+scp -r condor_jobs cluster:/home/tiago/
+ssh cluster
+cd condor_jobs
+condor_submit job.sub
+condor_q
+----
+
+Após a finalização:
+
+[source,bash]
+----
+scp cluster:/home/tiago/condor_jobs/resultado.txt .
+----
+
+---
+
+== Boas práticas
+
+* Organize jobs por diretório
+* Sempre verifique o arquivo `erro.err` em caso de falha
+* Use scripts simples e reprodutíveis
+* Nomeie os arquivos de saída de forma clara
+* Evite executar programas interativos em jobs Condor
+
+---
