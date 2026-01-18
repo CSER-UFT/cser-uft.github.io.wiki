@@ -1,0 +1,161 @@
+= Tutorial de Acesso via SSH no Linux
+:toc:
+:toclevels: 2
+:icons: font
+:source-highlighter: rouge
+
+== 1. O que é SSH?
+
+SSH (*Secure Shell*) é um protocolo que permite acessar remotamente outro computador de forma segura, utilizando criptografia.
+
+É amplamente usado para:
+- Acessar servidores
+- Transferir arquivos
+- Executar comandos remotamente
+- Submeter jobs em clusters (como no Condor)
+
+---
+
+== 2. Estrutura da pasta `~/.ssh`
+
+A pasta `~/.ssh` armazena suas chaves e configurações de acesso.
+
+=== Criar a pasta (se não existir)
+
+[source,bash]
+----
+mkdir -p ~/.ssh
+chmod 700 ~/.ssh
+----
+
+As permissões corretas são obrigatórias para o SSH funcionar.
+
+---
+
+== 3. Gerando uma chave SSH
+
+A autenticação por chave é mais segura que senha.
+
+=== Gerar a chave
+
+[source,bash]
+----
+ssh-keygen -t ed25519 -C "seu_email@exemplo.com"
+----
+
+Ou, se preferir RSA:
+
+[source,bash]
+----
+ssh-keygen -t rsa -b 4096 -C "seu_email@exemplo.com"
+----
+
+Pressione ENTER para aceitar o local padrão:
+
+....
+/home/usuario/.ssh/id_ed25519
+....
+
+Arquivos gerados:
+
+* `~/.ssh/id_ed25519` → chave privada (**NUNCA compartilhe**)
+* `~/.ssh/id_ed25519.pub` → chave pública (vai para o servidor)
+
+---
+
+== 4. Enviando a chave para o servidor
+
+[source,bash]
+----
+ssh-copy-id usuario@servidor.exemplo.com
+----
+
+Ou manualmente:
+
+[source,bash]
+----
+cat ~/.ssh/id_ed25519.pub | ssh usuario@servidor.exemplo.com "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
+----
+
+Ajustar permissões no servidor:
+
+[source,bash]
+----
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys
+----
+
+---
+
+== 5. Arquivo de configuração `~/.ssh/config`
+
+Facilita o acesso com apelidos.
+
+Criar o arquivo:
+
+[source,bash]
+----
+nano ~/.ssh/config
+----
+
+Exemplo:
+
+[source,text]
+----
+Host cluster
+    HostName login.cluster.edu.br
+    User tiago
+    Port 22
+    IdentityFile ~/.ssh/id_ed25519
+----
+
+Permissão correta:
+
+[source,bash]
+----
+chmod 600 ~/.ssh/config
+----
+
+Agora basta conectar com:
+
+[source,bash]
+----
+ssh cluster
+----
+
+---
+
+== 6. Transferência de arquivos com SCP
+
+Enviar arquivo para o servidor:
+
+[source,bash]
+----
+scp arquivo.txt cluster:/home/tiago/
+----
+
+Enviar diretório:
+
+[source,bash]
+----
+scp -r pasta/ cluster:/home/tiago/
+----
+
+Baixar arquivo do servidor:
+
+[source,bash]
+----
+scp cluster:/home/tiago/resultado.txt .
+----
+
+---
+
+== Boas práticas
+
+* Nunca compartilhe sua chave privada (`id_ed25519`)
+* Use `~/.ssh/config` para facilitar conexões
+* Mantenha permissões corretas nos arquivos da pasta `.ssh`
+* Organize seus acessos por apelidos (Host)
+
+---
+
