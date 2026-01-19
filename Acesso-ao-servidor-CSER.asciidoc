@@ -40,20 +40,20 @@ A autenticação por chave é mais segura que senha.
 
 [source,bash]
 ----
-ssh-keygen -t ed25519 -C "usuario@<IP>"
+ssh-keygen -t ed25519 -C "<usuario>@<IP>"
 ----
 
 Ou, se preferir RSA:
 
 [source,bash]
 ----
-ssh-keygen -t rsa -b 4096 -C "usuario@<IP>"
+ssh-keygen -t rsa -b 4096 -C "<usuario>@<IP>"
 ----
 
 Pressione ENTER para aceitar o local padrão:
 
 ....
-/home/usuario/.ssh/id_ed25519
+/home/<usuario>/.ssh/id_ed25519
 ....
 
 Arquivos gerados:
@@ -67,14 +67,14 @@ Arquivos gerados:
 
 [source,bash]
 ----
-ssh-copy-id usuario@<IP>
+ssh-copy-id <usuario>@<IP>
 ----
 
 Ou manualmente:
 
 [source,bash]
 ----
-cat ~/.ssh/id_ed25519.pub | ssh usuario@<IP> "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
+cat ~/.ssh/id_ed25519.pub | ssh <usuario>@<IP> "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
 ----
 
 Ajustar permissões no servidor:
@@ -104,7 +104,7 @@ Exemplo:
 ----
 Host cser
     HostName <IP>
-    User usuario
+    User <usuario>
     Port 22
     IdentityFile ~/.ssh/id_ed25519
 ----
@@ -131,21 +131,21 @@ Enviar arquivo para o servidor:
 
 [source,bash]
 ----
-scp arquivo.txt cser:/home/usuario/
+scp arquivo.txt cser:/home/<usuario>/
 ----
 
 Enviar diretório:
 
 [source,bash]
 ----
-scp -r pasta/ cser:/home/usuario/
+scp -r pasta/ cser:/home/<usuario>/
 ----
 
 Baixar arquivo do servidor:
 
 [source,bash]
 ----
-scp cser:/home/usuario/resultado.txt .
+scp cser:/home/<usuario>/resultado.txt .
 ----
 
 ---
