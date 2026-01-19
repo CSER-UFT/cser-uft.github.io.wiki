@@ -145,7 +145,7 @@ Baixar arquivo do servidor:
 
 [source,bash]
 ----
-scp cluster:/home/usuario/resultado.txt .
+scp cser:/home/usuario/resultado.txt .
 ----
 
 ---
