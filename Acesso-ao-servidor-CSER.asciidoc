@@ -103,8 +103,8 @@ Exemplo:
 [source,text]
 ----
 Host cluster
-    HostName login.cluster.edu.br
-    User tiago
+    HostName servidor.exemplo.com
+    User usuario
     Port 22
     IdentityFile ~/.ssh/id_ed25519
 ----
@@ -131,21 +131,21 @@ Enviar arquivo para o servidor:
 
 [source,bash]
 ----
-scp arquivo.txt cluster:/home/tiago/
+scp arquivo.txt cluster:/home/usuario/
 ----
 
 Enviar diretório:
 
 [source,bash]
 ----
-scp -r pasta/ cluster:/home/tiago/
+scp -r pasta/ cluster:/home/usuario/
 ----
 
 Baixar arquivo do servidor:
 
 [source,bash]
 ----
-scp cluster:/home/tiago/resultado.txt .
+scp cluster:/home/usuario/resultado.txt .
 ----
 
 ---
