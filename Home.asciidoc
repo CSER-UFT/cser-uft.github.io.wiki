@@ -45,3 +45,11 @@ A missão do CSER é *promover a formação científica, técnica e colaborativa
 
 Dessa forma, o grupo busca integrar ensino, pesquisa e extensão, formando profissionais qualificados e preparados para os desafios tecnológicos contemporâneos.
 
+== Hardware Setup
+
+* ProLiant DL360e Gen8 (764278-S05)
+* 1 processor Intel(R) Xeon(R) CPU E5-2407 v2 @ 2.40GHz
+* Memory 32GB System Memory
+* 3 Disks 500 GB
+
+
