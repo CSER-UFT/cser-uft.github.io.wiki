@@ -65,7 +65,7 @@ A partir da sua máquina local:
 
 [source,bash]
 ----
-scp programa.sh entrada.txt job.sub cser:/home/usuario/condor_jobs/
+scp programa.sh entrada.txt job.sub cser:/home/<usuario>/condor_jobs/
 ----
 
 Conectar no servidor:
@@ -133,14 +133,14 @@ Para baixar para sua máquina local:
 
 [source,bash]
 ----
-scp cser:/home/usuario/condor_jobs/resultado.txt .
+scp cser:/home/<usuario>/condor_jobs/resultado.txt .
 ----
 
 Ou baixar todos os arquivos de saída:
 
 [source,bash]
 ----
-scp cser:/home/usuario/condor_jobs/*.out .
+scp cser:/home/<usuario>/condor_jobs/*.out .
 ----
 
 ---
@@ -158,7 +158,7 @@ Cancelar todos os seus jobs:
 
 [source,bash]
 ----
-condor_rm usuario
+condor_rm <usuario>
 ----
 
 ---
@@ -169,7 +169,7 @@ Na máquina local:
 
 [source,bash]
 ----
-scp -r condor_jobs cser:/home/usuario/
+scp -r condor_jobs cser:/home/<usuario>/
 ssh cser
 cd condor_jobs
 condor_submit job.sub
@@ -180,7 +180,7 @@ Após a finalização:
 
 [source,bash]
 ----
-scp cser:/home/usuario/condor_jobs/resultado.txt .
+scp cser:/home/<usuario>/condor_jobs/resultado.txt .
 ----
 
 ---
