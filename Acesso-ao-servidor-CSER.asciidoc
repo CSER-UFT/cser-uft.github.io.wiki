@@ -40,14 +40,14 @@ A autenticação por chave é mais segura que senha.
 
 [source,bash]
 ----
-ssh-keygen -t ed25519 -C "seu_email@exemplo.com"
+ssh-keygen -t ed25519 -C "usuario@IP"
 ----
 
 Ou, se preferir RSA:
 
 [source,bash]
 ----
-ssh-keygen -t rsa -b 4096 -C "seu_email@exemplo.com"
+ssh-keygen -t rsa -b 4096 -C "usuario@IP"
 ----
 
 Pressione ENTER para aceitar o local padrão:
@@ -67,14 +67,14 @@ Arquivos gerados:
 
 [source,bash]
 ----
-ssh-copy-id usuario@servidor.exemplo.com
+ssh-copy-id usuario@IP
 ----
 
 Ou manualmente:
 
 [source,bash]
 ----
-cat ~/.ssh/id_ed25519.pub | ssh usuario@servidor.exemplo.com "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
+cat ~/.ssh/id_ed25519.pub | ssh usuario@IP "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
 ----
 
 Ajustar permissões no servidor:
@@ -103,7 +103,7 @@ Exemplo:
 [source,text]
 ----
 Host cluster
-    HostName servidor.exemplo.com
+    HostName IP
     User usuario
     Port 22
     IdentityFile ~/.ssh/id_ed25519
