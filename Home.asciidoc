@@ -52,4 +52,10 @@ Dessa forma, o grupo busca integrar ensino, pesquisa e extensão, formando profi
 * Memory 32GB System Memory
 * 3 Disks 500 GB
 
+== Software Setup
+
+* Ubuntu Server 20.04 LTS
+* gcc version 9.4.0
+* perf version 5.4.291
+
 
