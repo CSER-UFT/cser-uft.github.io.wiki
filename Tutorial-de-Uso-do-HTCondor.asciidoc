@@ -72,7 +72,7 @@ Conectar no servidor:
 
 [source,bash]
 ----
-ssh cluster
+ssh cser
 cd ~/condor_jobs
 ----
 
