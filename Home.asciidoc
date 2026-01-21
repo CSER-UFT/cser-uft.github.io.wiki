@@ -74,10 +74,14 @@ A seguir é apresentado um modelo de citação BibTeX para referência acadêmic
 
 [source,bibtex]
 ----
-@misc{CSERUFT_cser_uft_github_io_2026,
+@misc{CSERUFT_2026,
   title        = {{CSER-UFT/cser-uft.github.io}: Computing Systems Efficiency Research (CSER) Group Website},
   author       = {Tiago Almeida},
   year         = {2026},
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.18330023},
+  url          = {https://doi.org/10.5281/zenodo.18330023},
   howpublished = {\url{https://github.com/CSER-UFT/cser-uft.github.io}},
 }
 ----
