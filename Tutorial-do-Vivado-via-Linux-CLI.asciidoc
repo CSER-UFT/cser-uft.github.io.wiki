@@ -1,0 +1,261 @@
+= Tutorial do Vivado via Linux CLI
+Tiago Almeida
+:toc:
+:toclevels: 3
+:icons: font
+:source-highlighter: rouge
+
+Este documento descreve o fluxo completo de simulação, síntese, implementação,
+geração de bitstream e extração de métricas (LUT, potência dinâmica e estática)
+para a Boolean Board (FPGA Spartan-7 XC7S50-CSGA324-1) utilizando o Vivado 2024.2
+exclusivamente via linha de comando em Linux.
+
+---
+
+== 1. Ambiente
+
+Carregar o ambiente do Vivado:
+
+[source,bash]
+----
+source /opt/Xilinx/Vivado/2024.2/settings64.sh
+----
+
+Verificar instalação:
+
+[source,bash]
+----
+vivado -version
+----
+
+---
+
+== 2. Estrutura do Projeto
+
+Criar diretórios:
+
+[source,bash]
+----
+mkdir -p boolean_proj/{rtl,tb,build}
+cd boolean_proj
+----
+
+Estrutura esperada:
+
+----
+boolean_proj/
+ ├── rtl/
+ │    └── top.v
+ ├── tb/
+ │    └── tb_top.v
+ ├── boolean.xdc
+ └── synth.tcl
+----
+
+---
+
+== 3. Simulação com xsim
+
+=== 3.1 Compilação
+
+[source,bash]
+----
+xvlog rtl/*.v tb/*.v
+----
+
+=== 3.2 Elaboração
+
+[source,bash]
+----
+xelab tb_top -s sim_top
+----
+
+=== 3.3 Simulação
+
+[source,bash]
+----
+xsim sim_top -runall
+----
+
+=== 3.4 Geração de waveform (opcional)
+
+No testbench:
+
+[source,verilog]
+----
+initial begin
+  $dumpfile("wave.vcd");
+  $dumpvars(0, tb_top);
+end
+----
+
+Visualização:
+
+[source,bash]
+----
+gtkwave wave.vcd
+----
+
+---
+
+== 4. Constraints da Boolean Board
+
+Arquivo `boolean.xdc`:
+
+[source,tcl]
+----
+## Clock 100 MHz
+set_property PACKAGE_PIN E3 [get_ports clk]
+set_property IOSTANDARD LVCMOS33 [get_ports clk]
+create_clock -period 10.0 [get_ports clk]
+
+## LED
+set_property PACKAGE_PIN U12 [get_ports led]
+set_property IOSTANDARD LVCMOS33 [get_ports led]
+----
+
+---
+
+== 5. Script de Síntese, Implementação e Power (Vivado 2024.2)
+
+Arquivo `synth.tcl`:
+
+[source,tcl]
+----
+create_project boolean_proj ./build/boolean_proj -part xc7s50csga324-1 -force
+
+# RTL
+add_files ./rtl/top.v
+
+# Constraints
+add_files -fileset constrs_1 ./boolean.xdc
+
+# Top
+set_property top top [current_fileset]
+update_compile_order -fileset sources_1
+
+# Síntese
+launch_runs synth_1 -jobs 8
+wait_on_run synth_1
+
+# Implementação
+launch_runs impl_1 -jobs 8
+wait_on_run impl_1
+
+# Bitstream
+launch_runs impl_1 -to_step write_bitstream
+wait_on_run impl_1
+
+# Relatórios
+open_run synth_1
+report_utilization -hierarchical -file utilization.txt
+report_timing_summary -file timing.txt
+report_power -file power_estimation.txt
+report_power -hierarchical -file power_hierarchical.txt
+
+write_checkpoint -force synth_netlist.dcp
+
+exit
+----
+
+---
+
+== 6. Execução da Síntese e Implementação
+
+[source,bash]
+----
+vivado -mode batch -source synth.tcl -nolog -nojournal
+----
+
+---
+
+== 7. Resultados
+
+=== 7.1 Bitstream
+
+[source,bash]
+----
+ls build/boolean_proj/boolean_proj.runs/impl_1/*.bit
+----
+
+=== 7.2 Relatórios
+
+[source,bash]
+----
+ls *.txt
+----
+
+Arquivos gerados:
+
+----
+utilization.txt        -> Uso de LUTs, FFs, BRAM, DSP
+timing.txt             -> Fmax e slack
+power_estimation.txt   -> Static Power + Dynamic Power
+power_hierarchical.txt -> Power por módulo
+----
+
+---
+
+== 8. Extração Rápida de Métricas
+
+=== Uso de LUTs
+
+[source,bash]
+----
+grep -i lut utilization.txt
+----
+
+=== Consumo de Potência
+
+[source,bash]
+----
+grep -i "total on-chip power" power_estimation.txt
+----
+
+---
+
+== 9. Script Automático
+
+Arquivo `run_all.sh`:
+
+[source,bash]
+----
+#!/bin/bash
+source /opt/Xilinx/Vivado/2024.2/settings64.sh
+
+echo "== Simulação =="
+rm -rf xsim.dir *.log *.jou *.wdb *.vcd *.txt
+xvlog rtl/*.v tb/*.v
+xelab tb_top -s sim_top
+xsim sim_top -runall
+
+echo "== Síntese + Implementação + Power =="
+vivado -mode batch -source synth.tcl -nolog -nojournal
+----
+
+Execução:
+
+[source,bash]
+----
+chmod +x run_all.sh
+./run_all.sh
+----
+
+---
+
+== 10. Fluxo Resumido
+
+[source,bash]
+----
+source /opt/Xilinx/Vivado/2024.2/settings64.sh
+
+# Simulação
+xvlog rtl/*.v tb/*.v
+xelab tb_top -s sim_top
+xsim sim_top -runall
+
+# Síntese + implementação + power
+vivado -mode batch -source synth.tcl -nolog -nojournal
+----
+
+---
