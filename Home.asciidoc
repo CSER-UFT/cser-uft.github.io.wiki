@@ -61,9 +61,11 @@ Dessa forma, o grupo busca integrar ensino, pesquisa e extensão, formando profi
 * perf version 5.4.291
 * Python version 3.8.10
 * OpenMP 201511
-* clang version 10.0.0-4ubuntu1 
+* clang version 10.0.0-4ubuntu
+* openjdk version 11.0.27
+* Vivado 2024.2
 
-== Citação BibTeX do Repositório CSER-UFT
+== Como citar
 
 O repositório *CSER-UFT/cser-uft.github.io* contém o website oficial do grupo de pesquisa
 *Computing Systems Efficiency Research (CSER)* da Universidade Federal do Tocantins (UFT).
@@ -74,9 +76,8 @@ A seguir é apresentado um modelo de citação BibTeX para referência acadêmic
 ----
 @misc{CSERUFT_cser_uft_github_io_2026,
   title        = {{CSER-UFT/cser-uft.github.io}: Computing Systems Efficiency Research (CSER) Group Website},
-  author       = {{CSER-UFT}},
+  author       = {Tiago Almeida},
   year         = {2026},
   howpublished = {\url{https://github.com/CSER-UFT/cser-uft.github.io}},
-  note         = {Acesso em 21 jan. 2026},
 }
 ----
