@@ -1,0 +1,237 @@
+= Tutorial Vitis HLS via Linux CLI
+Tiago Almeida
+:toc:
+:toclevels: 3
+:icons: font
+:source-highlighter: rouge
+
+Este documento descreve o fluxo completo de desenvolvimento em Vitis HLS 2024.2
+utilizando exclusivamente a linha de comando em Linux, incluindo simulação C,
+síntese RTL, co-simulação e exportação para Vivado.
+
+---
+
+== 1. Ambiente
+
+Carregar o ambiente do Vitis HLS:
+
+[source,bash]
+----
+source /opt/Xilinx/Vitis_HLS/2024.2/settings64.sh
+----
+
+Verificar instalação:
+
+[source,bash]
+----
+vitis_hls -version
+----
+
+---
+
+== 2. Estrutura do Projeto
+
+Criar diretórios:
+
+[source,bash]
+----
+mkdir -p hls_proj/{src,tb,build}
+cd hls_proj
+----
+
+Estrutura esperada:
+
+----
+hls_proj/
+ ├── src/
+ │    └── top.cpp
+ ├── tb/
+ │    └── tb_top.cpp
+ ├── run_hls.tcl
+ └── build/
+----
+
+---
+
+== 3. Código HLS de Exemplo
+
+Arquivo `src/top.cpp`:
+
+[source,cpp]
+----
+#include <ap_int.h>
+
+void top(ap_uint<8> a, ap_uint<8> b, ap_uint<9> &c) {
+#pragma HLS INTERFACE ap_none port=a
+#pragma HLS INTERFACE ap_none port=b
+#pragma HLS INTERFACE ap_none port=c
+#pragma HLS INTERFACE ap_ctrl_none port=return
+
+    c = a + b;
+}
+----
+
+Testbench `tb/tb_top.cpp`:
+
+[source,cpp]
+----
+#include <iostream>
+#include "top.h"
+
+int main() {
+    ap_uint<8> a = 10;
+    ap_uint<8> b = 20;
+    ap_uint<9> c;
+
+    top(a, b, c);
+
+    if (c != 30) {
+        std::cout << "Erro!" << std::endl;
+        return 1;
+    }
+
+    std::cout << "OK! Resultado = " << (int)c << std::endl;
+    return 0;
+}
+----
+
+---
+
+== 4. Script TCL do Vitis HLS
+
+Arquivo `run_hls.tcl`:
+
+[source,tcl]
+----
+open_project build/hls_proj
+set_top top
+
+add_files src/top.cpp
+add_files -tb tb/tb_top.cpp
+
+open_solution "solution1"
+set_part xc7s50csga324-1
+create_clock -period 10
+
+# Simulação C
+csim_design
+
+# Síntese HLS
+csynth_design
+
+# Co-simulação RTL
+cosim_design
+
+# Exportação para Vivado
+export_design -format ip_catalog
+
+exit
+----
+
+---
+
+== 5. Execução do Fluxo HLS
+
+[source,bash]
+----
+vitis_hls -f run_hls.tcl
+----
+
+---
+
+== 6. Resultados Gerados
+
+Após a execução:
+
+----
+build/hls_proj/
+ ├── solution1/
+ │    ├── syn/
+ │    │    └── report/
+ │    │         ├── top_csynth.rpt
+ │    │         ├── top_utilization_synth.rpt
+ │    │         └── top_performance.rpt
+ │    ├── sim/
+ │    ├── impl/
+ │    └── ip/
+----
+
+---
+
+== 7. Relatórios Importantes
+
+=== 7.1 Área (LUT, FF, DSP, BRAM)
+
+[source,bash]
+----
+cat build/hls_proj/solution1/syn/report/top_utilization_synth.rpt
+----
+
+=== 7.2 Latência e Throughput
+
+[source,bash]
+----
+cat build/hls_proj/solution1/syn/report/top_performance.rpt
+----
+
+Exemplo de métricas:
+
+----
+Latency (cycles):   min = 1, max = 1
+Interval (II):      1
+Clock Period:       10 ns
+----
+
+---
+
+== 8. Exportação para Vivado
+
+O IP gerado estará em:
+
+----
+build/hls_proj/solution1/ip/
+----
+
+Para integrar no Vivado:
+
+* Add IP Repository
+* Selecione a pasta `ip/`
+* Instancie o IP no Block Design ou RTL
+
+---
+
+== 9. Script Automático
+
+Arquivo `run_all.sh`:
+
+[source,bash]
+----
+#!/bin/bash
+source /opt/Xilinx/Vitis_HLS/2024.2/settings64.sh
+
+rm -rf build/hls_proj
+
+echo "== Executando Vitis HLS =="
+vitis_hls -f run_hls.tcl
+----
+
+Execução:
+
+[source,bash]
+----
+chmod +x run_all.sh
+./run_all.sh
+----
+
+---
+
+== 10. Fluxo Resumido
+
+[source,bash]
+----
+source /opt/Xilinx/Vitis_HLS/2024.2/settings64.sh
+vitis_hls -f run_hls.tcl
+----
+
+---
+
