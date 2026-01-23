@@ -102,7 +102,7 @@ Exemplo:
 
 [source,text]
 ----
-Host cser
+Host sarue
     HostName <IP>
     User <usuario>
     Port 22
@@ -120,7 +120,7 @@ Agora basta conectar com:
 
 [source,bash]
 ----
-ssh cser
+ssh sarue
 ----
 
 ---
@@ -131,21 +131,21 @@ Enviar arquivo para o servidor:
 
 [source,bash]
 ----
-scp arquivo.txt cser:/mnt/raid_space/<usuario>/
+scp arquivo.txt sarue:/home/<usuario>/
 ----
 
 Enviar diretório:
 
 [source,bash]
 ----
-scp -r pasta/ cser:/mnt/raid_space/<usuario>/
+scp -r pasta/ sarue:/home/<usuario>/
 ----
 
 Baixar arquivo do servidor:
 
 [source,bash]
 ----
-scp cser:/mnt/raid_space/<usuario>/resultado.txt .
+scp sarue:/home/<usuario>/resultado.txt .
 ----
 
 ---
