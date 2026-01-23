@@ -45,13 +45,13 @@ A missão do CSER é *promover a formação científica, técnica e colaborativa
 
 Dessa forma, o grupo busca integrar ensino, pesquisa e extensão, formando profissionais qualificados e preparados para os desafios tecnológicos contemporâneos.
 
-== Hardware Setup
+== Hardware Setup do sarue
 
 * ProLiant DL360e Gen8 (764278-S05)
 * 1 processor Intel(R) Xeon(R) CPU E5-2407 v2 @ 2.40GHz
 * Memory 32GB System Memory
 
-== Software Setup
+== Software Setup do sarue
 
 * Ubuntu Server 20.04 LTS
 * Condor version 8.8.13
@@ -63,6 +63,16 @@ Dessa forma, o grupo busca integrar ensino, pesquisa e extensão, formando profi
 * clang version 10.0.0-4ubuntu
 * openjdk version 11.0.27
 * Vivado 2022.2
+
+== Hardware Setup do calango
+
+* PowerEdge R710
+* 2 processors Intel(R) Xeon(R) CPU E5530 @ 2.40GHz
+* Memory 31GB System Memory
+
+== Software Setup do sarue
+
+* Ubuntu Server 18.04 LTS
 
 == Como citar
 
