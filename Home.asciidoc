@@ -50,7 +50,6 @@ Dessa forma, o grupo busca integrar ensino, pesquisa e extensão, formando profi
 * ProLiant DL360e Gen8 (764278-S05)
 * 1 processor Intel(R) Xeon(R) CPU E5-2407 v2 @ 2.40GHz
 * Memory 32GB System Memory
-* 3 Disks 500 GB
 
 == Software Setup
 
@@ -63,7 +62,7 @@ Dessa forma, o grupo busca integrar ensino, pesquisa e extensão, formando profi
 * OpenMP 201511
 * clang version 10.0.0-4ubuntu
 * openjdk version 11.0.27
-* Vivado 2024.2
+* Vivado 2022.2
 
 == Como citar
 
