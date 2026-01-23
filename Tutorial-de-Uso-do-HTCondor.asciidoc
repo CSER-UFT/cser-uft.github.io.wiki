@@ -65,7 +65,7 @@ A partir da sua máquina local:
 
 [source,bash]
 ----
-scp programa.sh entrada.txt job.sub cser:/mnt/raid_space/<usuario>/condor_jobs/
+scp programa.sh entrada.txt job.sub sarue:/home/<usuario>/condor_jobs/
 ----
 
 Conectar no servidor:
@@ -133,14 +133,14 @@ Para baixar para sua máquina local:
 
 [source,bash]
 ----
-scp cser:/mnt/raid_space/<usuario>/condor_jobs/resultado.txt .
+scp sarue:/home/<usuario>/condor_jobs/resultado.txt .
 ----
 
 Ou baixar todos os arquivos de saída:
 
 [source,bash]
 ----
-scp cser:/mnt/raid_space/<usuario>/condor_jobs/*.out .
+scp sarue:/home/<usuario>/condor_jobs/*.out .
 ----
 
 ---
@@ -169,7 +169,7 @@ Na máquina local:
 
 [source,bash]
 ----
-scp -r condor_jobs cser:/mnt/raid_space/<usuario>/
+scp -r condor_jobs sarue:/home/<usuario>/
 ssh cser
 cd condor_jobs
 condor_submit job.sub
@@ -180,7 +180,7 @@ Após a finalização:
 
 [source,bash]
 ----
-scp cser:/mnt/raid_space/<usuario>/condor_jobs/resultado.txt .
+scp sarue:/home/<usuario>/condor_jobs/resultado.txt .
 ----
 
 ---
