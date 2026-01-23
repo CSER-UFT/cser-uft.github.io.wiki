@@ -70,7 +70,7 @@ Dessa forma, o grupo busca integrar ensino, pesquisa e extensão, formando profi
 * 2 processors Intel(R) Xeon(R) CPU E5530 @ 2.40GHz
 * Memory 31GB System Memory
 
-== Software Setup do sarue
+== Software Setup do calango
 
 * Ubuntu Server 18.04 LTS
 
