@@ -98,7 +98,7 @@ Criar o arquivo:
 nano ~/.ssh/config
 ----
 
-Exemplo:
+Exemplo com o servidor sarue (ou calango):
 
 [source,text]
 ----
