@@ -47,9 +47,9 @@ Dessa forma, o grupo busca integrar ensino, pesquisa e extensão, formando profi
 
 == Hardware setup do sarue
 
-* ProLiant DL360e Gen8 (764278-S05)
+* HP ProLiant DL360e Gen8 (764278-S05)
 * 1 processor Intel(R) Xeon(R) CPU E5-2407 v2 @ 2.40GHz
-* Memory 32GB System Memory
+* Memory 32GB
 
 == Software setup do sarue
 
@@ -68,7 +68,7 @@ Dessa forma, o grupo busca integrar ensino, pesquisa e extensão, formando profi
 
 * Dell PowerEdge R710
 * 2 processors Intel(R) Xeon(R) CPU E5530 @ 2.40GHz
-* Memory 32GB System Memory
+* Memory 32GB
 
 == Software setup do calango
 
