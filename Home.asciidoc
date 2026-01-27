@@ -73,6 +73,8 @@ Dessa forma, o grupo busca integrar ensino, pesquisa e extensão, formando profi
 == Software setup do calango
 
 * Ubuntu Server 18.04 LTS
+* gcc version 7.5.0
+* Python 3.6.9
 
 == Como citar
 
