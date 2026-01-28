@@ -13,13 +13,6 @@ síntese RTL, co-simulação e exportação para Vivado.
 
 == 1. Ambiente
 
-Carregar o ambiente do Vitis HLS:
-
-[source,bash]
-----
-source /opt/Xilinx/Vitis_HLS/2024.2/settings64.sh
-----
-
 Verificar instalação:
 
 [source,bash]
@@ -207,7 +200,6 @@ Arquivo `run_all.sh`:
 [source,bash]
 ----
 #!/bin/bash
-source /opt/Xilinx/Vitis_HLS/2024.2/settings64.sh
 
 rm -rf build/hls_proj
 
@@ -229,7 +221,6 @@ chmod +x run_all.sh
 
 [source,bash]
 ----
-source /opt/Xilinx/Vitis_HLS/2024.2/settings64.sh
 vitis_hls -f run_hls.tcl
 ----
 
