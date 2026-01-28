@@ -221,7 +221,6 @@ Arquivo `run_all.sh`:
 [source,bash]
 ----
 #!/bin/bash
-source /opt/Xilinx/Vivado/2024.2/settings64.sh
 
 echo "== Simulação =="
 rm -rf xsim.dir *.log *.jou *.wdb *.vcd *.txt
@@ -247,8 +246,6 @@ chmod +x run_all.sh
 
 [source,bash]
 ----
-source /opt/Xilinx/Vivado/2024.2/settings64.sh
-
 # Simulação
 xvlog rtl/*.v tb/*.v
 xelab tb_top -s sim_top
