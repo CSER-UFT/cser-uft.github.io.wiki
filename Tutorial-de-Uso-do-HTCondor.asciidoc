@@ -27,11 +27,6 @@ Output     = saida.out
 Error      = erro.err
 Log        = log.log
 
-ShouldTransferFiles = YES
-WhenToTransferOutput = ON_EXIT
-
-TransferInputFiles = programa.sh, entrada.txt
-
 Queue
 ----
 
