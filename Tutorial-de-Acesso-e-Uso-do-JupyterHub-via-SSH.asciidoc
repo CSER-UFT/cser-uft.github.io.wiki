@@ -1,4 +1,4 @@
-= Acesso e Uso do JupyterHub via SSH
+= Tutorial de Acesso e Uso do JupyterHub via SSH
 :author:
 :revdate: 2026-02-04
 :toc: left
