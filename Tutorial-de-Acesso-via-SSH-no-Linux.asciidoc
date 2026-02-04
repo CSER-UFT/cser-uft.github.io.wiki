@@ -6,9 +6,11 @@
 
 == 1. O que é SSH?
 
-SSH (*Secure Shell*) é um protocolo que permite acessar remotamente outro computador de forma segura, utilizando criptografia.
+SSH (*Secure Shell*) é um protocolo que permite acessar remotamente outro computador de forma segura,
+utilizando criptografia para proteger a comunicação.
 
 É amplamente usado para:
+
 - Acessar servidores
 - Transferir arquivos
 - Executar comandos remotamente
@@ -18,7 +20,7 @@ SSH (*Secure Shell*) é um protocolo que permite acessar remotamente outro compu
 
 == 2. Estrutura da pasta `~/.ssh`
 
-A pasta `~/.ssh` armazena suas chaves e configurações de acesso.
+A pasta `~/.ssh` armazena suas chaves criptográficas e arquivos de configuração do SSH.
 
 === Criar a pasta (se não existir)
 
@@ -28,53 +30,66 @@ mkdir -p ~/.ssh
 chmod 700 ~/.ssh
 ----
 
-As permissões corretas são obrigatórias para o SSH funcionar.
+As permissões corretas são obrigatórias para o funcionamento do SSH.
 
 ---
 
 == 3. Gerando uma chave SSH
 
-A autenticação por chave é mais segura que senha.
+A autenticação por chave é mais segura que o uso de senha.
+Neste ambiente, recomenda-se gerar **uma chave por servidor**.
 
-=== Gerar a chave
-
-[source,bash]
-----
-ssh-keygen -t ed25519 -C "<usuario>@<IP>"
-----
-
-Ou, se preferir RSA:
+=== Gerar chave ED25519 com nome específico
 
 [source,bash]
 ----
-ssh-keygen -t rsa -b 4096 -C "<usuario>@<IP>"
+ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_sarue -C "<usuario>@sarue"
 ----
 
-Pressione ENTER para aceitar o local padrão:
+Para o servidor `calango`:
 
-....
-/home/<usuario>/.ssh/id_ed25519
-....
+[source,bash]
+----
+ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_calango -C "<usuario>@calango"
+----
 
-Arquivos gerados:
+=== Alternativa: gerar chave RSA (se necessário)
 
-* `~/.ssh/id_ed25519` → chave privada (**NUNCA compartilhe**)
-* `~/.ssh/id_ed25519.pub` → chave pública (vai para o servidor)
+[source,bash]
+----
+ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa_sarue -C "<usuario>@sarue"
+----
+
+Arquivos gerados (exemplo `sarue`):
+
+* `~/.ssh/id_ed25519_sarue` → chave privada (**NUNCA compartilhe**)
+* `~/.ssh/id_ed25519_sarue.pub` → chave pública (vai para o servidor)
+
+Durante a geração, você pode definir uma *passphrase* para maior segurança.
 
 ---
 
 == 4. Enviando a chave para o servidor
 
-[source,bash]
-----
-ssh-copy-id <usuario>@<IP>
-----
-
-Ou manualmente:
+=== Forma automática (recomendada)
 
 [source,bash]
 ----
-cat ~/.ssh/id_ed25519.pub | ssh <usuario>@<IP> "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
+ssh-copy-id -i ~/.ssh/id_ed25519_sarue.pub <usuario>@sarue
+----
+
+Para o servidor `calango`:
+
+[source,bash]
+----
+ssh-copy-id -i ~/.ssh/id_ed25519_calango.pub <usuario>@calango
+----
+
+=== Forma manual
+
+[source,bash]
+----
+cat ~/.ssh/id_ed25519_sarue.pub | ssh <usuario>@sarue "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
 ----
 
 Ajustar permissões no servidor:
@@ -89,38 +104,51 @@ chmod 600 ~/.ssh/authorized_keys
 
 == 5. Arquivo de configuração `~/.ssh/config`
 
-Facilita o acesso com apelidos.
+O arquivo `~/.ssh/config` permite criar atalhos e associar cada servidor à sua chave específica.
 
-Criar o arquivo:
+Criar ou editar o arquivo:
 
 [source,bash]
 ----
 nano ~/.ssh/config
 ----
 
-Exemplo com o servidor sarue (ou calango):
+=== Exemplo de configuração
 
 [source,text]
 ----
 Host sarue
-    HostName <IP>
+    HostName sarue
     User <usuario>
     Port 22
-    IdentityFile ~/.ssh/id_ed25519
+    IdentityFile ~/.ssh/id_ed25519_sarue
+
+Host calango
+    HostName calango
+    User <usuario>
+    Port 22
+    IdentityFile ~/.ssh/id_ed25519_calango
 ----
 
-Permissão correta:
+Permissão correta do arquivo:
 
 [source,bash]
 ----
 chmod 600 ~/.ssh/config
 ----
 
-Agora basta conectar com:
+Agora, basta conectar com:
 
 [source,bash]
 ----
 ssh sarue
+----
+
+ou
+
+[source,bash]
+----
+ssh calango
 ----
 
 ---
@@ -138,7 +166,7 @@ Enviar diretório:
 
 [source,bash]
 ----
-scp -r pasta/ sarue:/home/<usuario>/
+scp -r pasta/ calango:/home/<usuario>/
 ----
 
 Baixar arquivo do servidor:
@@ -152,10 +180,10 @@ scp sarue:/home/<usuario>/resultado.txt .
 
 == Boas práticas
 
-* Nunca compartilhe sua chave privada (`id_ed25519`)
-* Use `~/.ssh/config` para facilitar conexões
-* Mantenha permissões corretas nos arquivos da pasta `.ssh`
-* Organize seus acessos por apelidos (Host)
+* Nunca compartilhe sua chave privada
+* Utilize uma chave diferente para cada servidor
+* Use o arquivo `~/.ssh/config` para facilitar conexões
+* Mantenha permissões corretas na pasta `~/.ssh`
+* Prefira ED25519 sempre que possível
 
 ---
-
