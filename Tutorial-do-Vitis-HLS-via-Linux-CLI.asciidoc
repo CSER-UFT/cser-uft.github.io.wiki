@@ -1,4 +1,4 @@
-= Tutorial Vitis HLS via Linux CLI
+= Tutorial do Vitis HLS via Linux CLI
 Tiago Almeida
 :toc:
 :toclevels: 3
