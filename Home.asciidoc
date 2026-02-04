@@ -64,6 +64,9 @@ Dessa forma, o grupo busca integrar ensino, pesquisa e extensão, formando profi
 * clang version 10.0.0-4ubuntu
 * openjdk version 11.0.27
 * Vivado 2022.2
+* Spike RISC-V ISA Simulator 1.1.1-dev
+* gem5 version 25.1.0.0
+* riscv64-linux-gnu-gcc (Ubuntu 9.4.0-1ubuntu1~20.04) 9.4.0
 
 == Hardware setup do calango
 
