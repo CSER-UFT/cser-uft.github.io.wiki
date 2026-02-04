@@ -1,4 +1,4 @@
-= Tutorial de Uso – Ferramentas RISC-V
+= Tutorial de Ferramentas RISC-V
 Tiago Almeida
 :toc:
 :toclevels: 3
