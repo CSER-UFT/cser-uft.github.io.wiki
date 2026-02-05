@@ -60,32 +60,9 @@ Caso o servidor utilize uma porta SSH diferente da padrão (22), utilize:
 ssh -p <porta> <usuario>@sarue
 ----
 
-Se for necessário autenticar com chave privada:
-
-[source,bash]
-----
-ssh -i ~/.ssh/minha_chave.pem <usuario>@calango
-----
-
 Após a autenticação, você estará conectado ao servidor remoto.
 
-== Verificando o Serviço do JupyterHub
-
-No servidor remoto, é possível verificar se o JupyterHub está ativo utilizando:
-
-[source,bash]
-----
-systemctl status jupyterhub
-----
-
-Ou, alternativamente:
-
-[source,bash]
-----
-ps aux | grep jupyterhub
-----
-
-Normalmente, o JupyterHub executa em uma porta local, como `8000`.
+Normalmente, o JupyterHub executa em uma porta local, como `8888`.
 
 == Criando um Túnel SSH
 
@@ -95,53 +72,28 @@ No **terminal local**, execute:
 
 [source,bash]
 ----
-ssh -N -L 8000:localhost:8000 <usuario>@sarue
+ssh -L 8888:localhost:8888 <usuario>@sarue
 ----
 
 Ou, caso esteja utilizando o servidor `calango`:
 
 [source,bash]
 ----
-ssh -N -L 8000:localhost:8000 <usuario>@calango
+ssh -L 8888:localhost:8888 <usuario>@calango
 ----
 
 Onde:
 
-* `8000` (primeiro valor) é a porta local no seu computador
-* `localhost:8000` corresponde ao endereço e porta do JupyterHub no servidor
-
-Se desejar utilizar outra porta local:
-
-[source,bash]
-----
-ssh -N -L 8888:localhost:8000 <usuario>@sarue
-----
+* `8888` (primeiro valor) é a porta local no seu computador
+* `localhost:8888` corresponde ao endereço e porta do JupyterHub no servidor
 
 == Acessando o JupyterHub no Navegador
 
 Com o túnel SSH ativo, abra um navegador web no seu computador local e acesse:
 
 ----
-http://localhost:8000
-----
-
-Ou, caso tenha utilizado outra porta local:
-
-----
 http://localhost:8888
 ----
-
-A tela de login do JupyterHub será exibida.
-
-== Login no JupyterHub
-
-Utilize suas credenciais do servidor para autenticação.
-Após o login, você terá acesso ao ambiente JupyterHub, podendo:
-
-* Criar e executar notebooks Jupyter
-* Utilizar linguagens como Python, Julia ou R
-* Gerenciar arquivos e diretórios
-* Abrir terminais diretamente pelo navegador
 
 == Encerrando a Sessão
 
@@ -159,15 +111,6 @@ exit
 ----
 
 == Problemas Comuns
-
-=== Porta local já em uso
-
-Caso a porta local esteja ocupada, utilize outra porta:
-
-[source,bash]
-----
-ssh -N -L 9000:localhost:8000 <usuario>@calango
-----
 
 === Conexão recusada
 
