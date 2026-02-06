@@ -43,21 +43,14 @@ Neste ambiente, recomenda-se gerar **uma chave por servidor**.
 
 [source,bash]
 ----
-ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_sarue -C "<usuario>@sarue"
-----
-
-Para o servidor `calango`:
-
-[source,bash]
-----
-ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_calango -C "<usuario>@calango"
+ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_sarue -C "<usuario>@<IP>"
 ----
 
 === Alternativa: gerar chave RSA (se necessário)
 
 [source,bash]
 ----
-ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa_sarue -C "<usuario>@sarue"
+ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa_sarue -C "<usuario>@<IP>"
 ----
 
 Arquivos gerados (exemplo `sarue`):
@@ -75,21 +68,14 @@ Durante a geração, você pode definir uma *passphrase* para maior segurança.
 
 [source,bash]
 ----
-ssh-copy-id -i ~/.ssh/id_ed25519_sarue.pub <usuario>@sarue
-----
-
-Para o servidor `calango`:
-
-[source,bash]
-----
-ssh-copy-id -i ~/.ssh/id_ed25519_calango.pub <usuario>@calango
+ssh-copy-id -i ~/.ssh/id_ed25519_sarue.pub <usuario>@<IP>
 ----
 
 === Forma manual
 
 [source,bash]
 ----
-cat ~/.ssh/id_ed25519_sarue.pub | ssh <usuario>@sarue "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
+cat ~/.ssh/id_ed25519_sarue.pub | ssh <usuario>@<IP> "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
 ----
 
 Ajustar permissões no servidor:
@@ -118,13 +104,13 @@ nano ~/.ssh/config
 [source,text]
 ----
 Host sarue
-    HostName sarue
+    HostName <IP>
     User <usuario>
     Port 22
     IdentityFile ~/.ssh/id_ed25519_sarue
 
 Host calango
-    HostName calango
+    HostName <IP>
     User <usuario>
     Port 22
     IdentityFile ~/.ssh/id_ed25519_calango
